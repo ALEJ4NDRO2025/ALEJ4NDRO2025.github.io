@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wilson Mejía — Full Stack e Infraestructura</title>
+<meta name="description" content="Wilson Alejandro Mejía — Desarrollador full stack e infraestructura junior: Linux, cloud y seguridad. Neiva, Colombia. Disponible desde enero de 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --soft:#f4f6fb; --ink:#14161f; --muted:#5d6273; --line:#e6e9f2;
+    --blue:#3355ff; --blue-soft:#e8edff;
+    --coral:#ff6a3d; --coral-soft:#ffece5;
+    --mint:#12b886; --mint-soft:#e2f7ef;
+    --sun:#ffc531; --sun-soft:#fff5d6;
+    --violet:#8b5cf6; --violet-soft:#f0eafe;
+    --font:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+    --r:22px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--sun);color:var(--ink)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* ---------- nav ---------- */
+  nav{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-bottom-color:var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:68px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;letter-spacing:-.02em}
+  .logo-mark{width:34px;height:34px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+  nav ul{display:flex;gap:6px;list-style:none}
+  nav ul a{font-size:14px;font-weight:600;color:var(--muted);padding:8px 14px;border-radius:99px;transition:background .2s,color .2s}
+  nav ul a:hover{background:var(--soft);color:var(--ink)}
+  .nav-cta{font-size:14px;font-weight:700;background:var(--ink);color:#fff;padding:10px 18px;border-radius:99px;transition:background .2s,transform .2s}
+  .nav-cta:hover{background:var(--blue);transform:translateY(-1px)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:72px 0 40px}
+  .hello{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:14px;background:var(--mint-soft);color:#0b7a59;padding:8px 14px;border-radius:99px}
+  .hello i{width:8px;height:8px;border-radius:50%;background:var(--mint);position:relative}
+  .hello i::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid var(--mint);opacity:.4;animation:ping 1.8s ease-out infinite}
+  @keyframes ping{from{transform:scale(.6);opacity:.6}to{transform:scale(1.6);opacity:0}}
+  .hero h1{font-size:clamp(40px,6.2vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.045em;margin-top:24px;max-width:900px}
+  .hero h1 .hl{position:relative;white-space:nowrap;color:var(--blue)}
+  .hero h1 .hl svg{position:absolute;left:0;bottom:-.12em;width:100%;height:.28em;overflow:visible}
+    .hero h1 .hl path{stroke:var(--sun);stroke-width:8;fill:none;stroke-linecap:round}
+  .hero h1 .hl2{color:var(--mint)}
+  .hero h1 .hl2 path{stroke:#a7ecd2}
+  .hero .sub{font-size:clamp(18px,2vw,21px);color:var(--muted);max-width:640px;margin-top:24px}
+  .hero .sub b{color:var(--ink);font-weight:600}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:15px;padding:14px 22px;border-radius:14px;transition:transform .2s,box-shadow .2s,background .2s}
+  .btn.blue{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(51,85,255,.6)}
+  .btn.blue:hover{transform:translateY(-2px);box-shadow:0 14px 28px -10px rgba(51,85,255,.7)}
+  .btn.ghost{background:var(--soft);color:var(--ink)}
+  .btn.ghost:hover{background:var(--line);transform:translateY(-2px)}
+
+  /* ---------- bento ---------- */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+  .tile{border-radius:var(--r);padding:26px;position:relative;overflow:hidden}
+  .tile h3{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7;margin-bottom:12px}
+  .t-about{grid-column:span 3;background:var(--blue);color:#fff}
+  .t-about p{font-size:19px;font-weight:500;line-height:1.5}
+  .t-about h3{opacity:.75}
+  .t-stat{grid-column:span 1;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+  .t-stat b{font-size:clamp(30px,3.4vw,44px);font-weight:800;letter-spacing:-.04em;line-height:1}
+  .t-stat span{font-size:14px;font-weight:600}
+  .t-coral{background:var(--coral-soft);color:#b23c15}
+  .t-sun{background:var(--sun-soft);color:#8a6200}
+  .t-mint{background:var(--mint-soft);color:#0b7a59}
+  .t-stack{grid-column:span 2;background:var(--soft)}
+  .t-build{background:var(--blue-soft)} .t-run{background:var(--mint-soft)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{font-size:14px;font-weight:600;padding:8px 14px;border-radius:99px;background:#fff;border:1px solid var(--line);transition:transform .2s,border-color .2s}
+  .chip:hover{transform:translateY(-2px);border-color:var(--blue)}
+  .chip.c1{color:var(--blue)} .chip.c2{color:#0b7a59} .chip.c3{color:#b23c15} .chip.c4{color:#6d3fe0}
+  .t-loc{grid-column:span 2;background:var(--violet-soft);color:#5b2fc9;display:flex;flex-direction:column;justify-content:space-between}
+  .t-loc b{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.15}
+  .t-loc span{font-size:14px;font-weight:600;margin-top:8px}
+
+  /* ---------- secciones ---------- */
+  section{padding:96px 0 0}
+  .sec-title{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:32px}
+  .sec-title h2{font-size:clamp(32px,4.5vw,48px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+  .sec-title p{color:var(--muted);max-width:360px;font-size:15px}
+
+  /* experiencia */
+  .job{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;background:var(--soft);border-radius:var(--r);padding:36px}
+  .job .badge{display:inline-block;font-size:13px;font-weight:700;background:#fff;padding:6px 12px;border-radius:99px;color:var(--blue)}
+  .job h3{font-size:26px;font-weight:800;letter-spacing:-.03em;line-height:1.2;margin-top:16px}
+  .job .co{font-weight:600;color:var(--muted);margin-top:8px}
+  .job ul{list-style:none;display:grid;gap:12px}
+  .job li{display:flex;gap:14px;align-items:flex-start;background:#fff;border-radius:14px;padding:14px 16px;font-size:15.5px;font-weight:500}
+  .job li .ic{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:800}
+  .job li.grp{background:none;padding:6px 0 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+  .ic.b{background:var(--blue-soft);color:var(--blue)} .ic.m{background:var(--mint-soft);color:#0b7a59}
+  .ic.c{background:var(--coral-soft);color:#b23c15} .ic.s{background:var(--sun-soft);color:#8a6200} .ic.v{background:var(--violet-soft);color:#6d3fe0}
+
+  /* proyectos */
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+  .project{border-radius:var(--r);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s;background:#fff}
+  .project:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(20,22,31,.25)}
+  .p-cover{height:150px;display:flex;align-items:flex-end;justify-content:space-between;padding:20px 22px;position:relative}
+  .p-cover .big{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:.8;opacity:.9}
+  .p-cover .state{font-size:12.5px;font-weight:700;background:#fff;padding:6px 12px;border-radius:99px}
+  .cv-blue{background:var(--blue);color:#fff} .cv-blue .state{color:var(--blue)}
+  .cv-sun{background:var(--sun);color:var(--ink)} .cv-sun .state{color:#8a6200}
+  .cv-mint{background:var(--mint);color:#fff} .cv-mint .state{color:#0b7a59}
+  .cv-coral{background:var(--coral);color:#fff} .cv-coral .state{color:#b23c15}
+  .p-body{padding:22px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+  .kind{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.1em}
+  .kind.fs{color:var(--blue)} .kind.inf{color:#0b7a59}
+  .p-body h3{font-size:21px;font-weight:800;letter-spacing:-.02em}
+  .p-body p{color:var(--muted);font-size:15px;flex:1}
+  .p-body .mini{display:flex;flex-wrap:wrap;gap:6px}
+  .p-body .mini span{font-size:12.5px;font-weight:600;background:var(--soft);padding:4px 10px;border-radius:8px;color:var(--muted)}
+  .p-link{font-weight:700;color:var(--blue);font-size:15px;margin-top:6px;display:inline-flex;gap:6px}
+  .p-link:hover{text-decoration:underline}
+
+  /* habilidades + formación */
+  .skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .skill{border-radius:var(--r);padding:24px;border:1px solid var(--line)}
+  .skill .dot{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:16px}
+  .skill h3{font-size:17px;font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  .skill ul{list-style:none;display:grid;gap:6px;color:var(--muted);font-size:15px;font-weight:500}
+  .edu{margin-top:16px;border-radius:var(--r);background:var(--sun-soft);padding:26px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+  .edu b{font-size:18px;font-weight:800;letter-spacing:-.02em}
+  .edu span{font-weight:600;color:#8a6200;font-size:14px}
+
+  /* contacto */
+  .cta-box{margin:96px 0 0;border-radius:28px;background:var(--ink);color:#fff;padding:56px;display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;position:relative;overflow:hidden}
+  .cta-box h2{font-size:clamp(32px,4.5vw,52px);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+  .cta-box h2 span{color:var(--sun)} .cta-box h2 span.g{color:#7fe0bd}
+  .cta-box p{color:#b7bbc8;margin-top:14px;font-size:17px}
+  .cta-box .actions{justify-content:flex-end;margin-top:0}
+  .cta-box .btn.ghost{background:rgba(255,255,255,.1);color:#fff}
+  .cta-box .btn.ghost:hover{background:rgba(255,255,255,.18)}
+  .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9}
+  .blob.a{width:180px;height:180px;background:var(--blue);right:-60px;top:-70px}
+  .blob.b{width:90px;height:90px;background:var(--coral);right:120px;bottom:-40px}
+  footer{padding:40px 0 48px;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+  /* ---------- pantalla de carga ---------- */
+  .skeleton{position:fixed;inset:0;z-index:100;background:#fff;overflow:hidden}
+  .sk{background:linear-gradient(90deg,#eef1f7 25%,#f7f8fc 37%,#eef1f7 63%);background-size:400% 100%;animation:shimmer 1.3s ease infinite;border-radius:12px}
+  @keyframes shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+  .sk-bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:56px}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    nav ul{display:none}
+    .bento,.sk-bento{grid-template-columns:repeat(2,1fr)}
+    .t-about,.t-loc{grid-column:span 2}
+    .t-stack{grid-column:span 2}
+    .t-stat{grid-column:span 1;min-height:140px}
+    .job{grid-template-columns:1fr;padding:26px}
+    .skills{grid-template-columns:repeat(2,1fr)}
+    .cta-box{grid-template-columns:1fr;padding:40px 28px}
+    .cta-box .actions{justify-content:flex-start}
+  }
+  @media (max-width:640px){
+    .projects{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr}
+    .t-stat:last-of-type{grid-column:span 2}
+    .hero{padding-top:48px}
+    section{padding-top:72px}
+    .nav-cta{padding:9px 14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .sk,.hello i::after{animation:none}
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- Pantalla de carga con la forma del hero y el bento -->
+<div class="skeleton" id="skeleton" aria-hidden="true">
+  <div style="height:68px"></div>
+  <div class="wrap" style="padding-top:72px">
+    <div class="sk" style="width:220px;height:36px;border-radius:99px"></div>
+    <div class="sk" style="width:80%;height:clamp(40px,6vw,76px);margin-top:24px"></div>
+    <div class="sk" style="width:55%;height:clamp(40px,6vw,76px);margin-top:10px"></div>
+    <div class="sk" style="width:60%;height:20px;margin-top:26px"></div>
+    <div style="display:flex;gap:12px;margin-top:32px"><div class="sk" style="width:170px;height:50px"></div><div class="sk" style="width:120px;height:50px"></div></div>
+    <div class="sk-bento">
+      <div class="sk" style="grid-column:span 3;height:170px;border-radius:22px"></div>
+      <div class="sk" style="grid-column:span 1;height:170px;border-radius:22px"></div>
+      <div class="sk" style="grid-column:span 1;height:170px;border-radius:22px"></div>
+      <div class="sk" style="grid-column:span 1;height:170px;border-radius:22px"></div>
+    </div>
+  </div>
+</div>
+
+<nav id="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><span class="logo-mark">WM</span>Wilson Mejía</a>
+    <ul>
+      <li><a href="#experiencia">Experiencia</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+    </ul>
+    <a class="nav-cta" href="https://www.linkedin.com/in/wilson-mejia-dev" target="_blank" rel="noopener">Contáctame</a>
+  </div>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="wrap">
+      <span class="hello h-in"><i></i>Disponible desde enero 2027</span>
+      <h1 class="h-in">Hola, soy Wilson. Desarrollo apps <span class="hl">full stack<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="ul" d="M3 14 C 60 4, 140 4, 297 12"/></svg></span> y monto la <span class="hl hl2">infraestructura<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path class="ul" d="M3 12 C 80 5, 180 5, 297 13"/></svg></span> donde corren.</h1>
+      <p class="sub h-in"><b>Desarrollador full stack e infraestructura junior.</b> Desarrollo el frontend y el backend, y administro los servidores Linux, la nube y la seguridad donde corre la aplicación.</p>
+      <div class="actions h-in">
+        <a class="btn blue" href="#proyectos">Ver mis proyectos →</a>
+        <a class="btn ghost" href="https://github.com/ALEJ4NDRO2025" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="bento">
+        <div class="tile t-about b-in">
+          <h3>Sobre mí</h3>
+          <p>Tecnólogo en Análisis y Desarrollo de Software del SENA. Me formé como desarrollador full stack y en CES sumé casi dos años de experiencia real en servidores Linux, respaldos y seguridad.</p>
+        </div>
+        <div class="tile t-stat t-coral b-in"><b>&lt;/&gt;</b><span>Frontend y backend</span></div>
+        <div class="tile t-stat t-sun b-in"><b>N1/N2</b><span>Soporte e infraestructura</span></div>
+        <div class="tile t-stat t-mint b-in"><b>+25 h</b><span>Ahorradas con automatización</span></div>
+        <div class="tile t-stack t-build b-in">
+          <h3>Construyo</h3>
+          <div class="chips">
+            <span class="chip c1">Angular</span><span class="chip c1">Next.js</span><span class="chip c1">React</span><span class="chip c1">Node.js</span><span class="chip c1">Django</span><span class="chip c1">Python</span><span class="chip c1">SQL</span>
+          </div>
+        </div>
+        <div class="tile t-stack t-run b-in">
+          <h3>Despliego y opero</h3>
+          <div class="chips">
+            <span class="chip c2">Linux</span><span class="chip c2">Docker</span><span class="chip c2">Proxmox</span><span class="chip c2">Azure</span><span class="chip c2">Wazuh</span><span class="chip c2">GitHub Actions</span>
+          </div>
+        </div>
+        <div class="tile t-loc b-in">
+          <h3>Ubicación</h3>
+          <div><b>Neiva, Colombia</b><br><span>Trabajo remoto</span></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <div class="sec-title s-in"><h2>Experiencia</h2><p>Mi práctica en CES: infraestructura y desarrollo en el mismo puesto.</p></div>
+      <div class="job s-in">
+        <div>
+          <span class="badge">Abr 2025 — Ene 2027</span>
+          <h3>Desarrollador y Soporte TI</h3>
+          <div class="co">CES Consultoría Especializada en Sistemas · Neiva</div>
+          <div class="co" style="color:var(--muted);font-weight:500;margin-top:2px">Contrato de aprendizaje SENA · Consultora TI del sector financiero</div>
+        </div>
+        <ul>
+          <li class="grp li-in">Infraestructura</li>
+          <li class="li-in"><span class="ic b">01</span>Atiendo incidencias de usuarios internos: diagnóstico, solución, documentación y escalamiento; reinstalación de Windows 11.</li>
+          <li class="li-in"><span class="ic m">02</span>Administro el servidor de correo Linux por SSH y aseguré las contraseñas almacenadas con bcrypt.</li>
+          <li class="li-in"><span class="ic c">03</span>Instalé Proxmox Backup Server para copias de seguridad y configuré la VPN con la sede de Bogotá.</li>
+          <li class="li-in"><span class="ic s">04</span>Implementé Wazuh (SIEM) para monitoreo de seguridad y valido las alertas antes de reportarlas.</li>
+          <li class="grp li-in">Desarrollo</li>
+          <li class="li-in"><span class="ic v">05</span>Automaticé con Python la descarga y organización de 8 a 10 años de registros contables de Siigo: más de 25 horas de trabajo manual ahorradas.</li>
+          <li class="li-in"><span class="ic b">06</span>Participé en el desarrollo del sitio corporativo con Angular y de un marketplace multivendedor.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="proyectos">
+    <div class="wrap">
+      <div class="sec-title s-in"><h2>Proyectos</h2><p>Aplicaciones full stack y laboratorios de infraestructura que construyo por mi cuenta.</p></div>
+      <div class="projects">
+        <article class="project p-in">
+          <div class="p-cover cv-blue"><span class="big">$</span><span class="state">En desarrollo</span></div>
+          <div class="p-body">
+            <span class="kind fs">Full stack</span>
+            <h3>Mis Finanzas</h3>
+            <p>Aplicación web de finanzas personales: ingresos, gastos, presupuestos y metas. Desplegada en Railway.</p>
+            <div class="mini"><span>Full stack</span><span>Railway</span></div>
+          </div>
+        </article>
+        <article class="project p-in">
+          <div class="p-cover cv-mint"><span class="big">SIEM</span><span class="state">Publicado</span></div>
+          <div class="p-body">
+            <span class="kind inf">Infraestructura</span>
+            <h3>Laboratorio SIEM con Wazuh</h3>
+            <p>Despliegue de Wazuh en Oracle Cloud para monitoreo de seguridad, con el acceso al dashboard restringido por IP en las reglas de red.</p>
+            <div class="mini"><span>Wazuh</span><span>Oracle Cloud</span><span>Linux</span></div>
+            <a class="p-link" href="https://github.com/ALEJ4NDRO2025/wazuh-siem-lab" target="_blank" rel="noopener">Ver repositorio →</a>
+          </div>
+        </article>
+        <article class="project p-in">
+          <div class="p-cover cv-coral"><span class="big">UR</span><span class="state">Proyecto de grado</span></div>
+          <div class="p-body">
+            <span class="kind fs">Full stack</span>
+            <h3>Urban Store</h3>
+            <p>Tienda en línea de ropa urbana con Next.js y Django REST Framework, pagos con Stripe y despliegue con Docker y GitHub Actions. Proyecto de grado del SENA.</p>
+            <div class="mini"><span>Next.js</span><span>Django REST</span><span>Stripe</span><span>Docker</span><span>GitHub Actions</span></div>
+          </div>
+        </article>
+        <article class="project p-in">
+          <div class="p-cover cv-sun"><span class="big">AD</span><span class="state">En curso</span></div>
+          <div class="p-body">
+            <span class="kind inf">Infraestructura</span>
+            <h3>Laboratorio de Active Directory</h3>
+            <p>Entorno de Active Directory en Azure para practicar administración de dominio y usuarios en Windows Server.</p>
+            <div class="mini"><span>Azure</span><span>Active Directory</span><span>Windows Server</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="wrap">
+      <div class="sec-title s-in"><h2>Habilidades</h2><p>Lo que uso para construir aplicaciones y para operarlas.</p></div>
+      <div class="skills">
+        <div class="skill k-in"><div class="dot ic c">&lt;/&gt;</div><h3>Desarrollo</h3><ul><li>Python · Django REST</li><li>Node.js</li><li>Next.js · React · Angular</li><li>Git</li></ul></div>
+        <div class="skill k-in"><div class="dot ic b">⌘</div><h3>Infraestructura</h3><ul><li>Linux</li><li>Proxmox</li><li>Docker</li><li>Redes · VPN · SSH</li><li>GitHub Actions (CI/CD)</li></ul></div>
+        <div class="skill k-in"><div class="dot ic m">☁</div><h3>Cloud y seguridad</h3><ul><li>Azure</li><li>Oracle Cloud</li><li>Wazuh (SIEM)</li></ul></div>
+        <div class="skill k-in"><div class="dot ic v">▤</div><h3>Datos</h3><ul><li>SQL</li><li>MySQL</li><li>MongoDB</li></ul></div>
+      </div>
+      <div class="edu k-in">
+        <b>Tecnólogo en Análisis y Desarrollo de Software (ADSO) — SENA</b>
+        <span>Finaliza en enero de 2027 · Inglés B1</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="cta-box s-in" id="contacto">
+      <span class="blob a"></span><span class="blob b"></span>
+      <div>
+        <h2>¿Hablamos? <span>Desarrollo la app</span> y <span class="g">monto el servidor.</span></h2>
+        <p>Full stack e infraestructura · Remoto desde Colombia · Disponible desde enero de 2027.</p>
+      </div>
+      <div class="actions">
+        <a class="btn blue" href="https://www.linkedin.com/in/wilson-mejia-dev" target="_blank" rel="noopener">Escríbeme en LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/ALEJ4NDRO2025" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <footer><span>© 2026 Wilson Alejandro Mejía Calderón</span><span>Neiva, Colombia</span></footer>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var skeleton = document.getElementById('skeleton');
+  var nav = document.getElementById('nav');
+  var hasGsap = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+
+  window.addEventListener('scroll', function(){ nav.classList.toggle('scrolled', window.scrollY > 8); }, { passive: true });
+
+  var started = false;
+  function start(){
+    if(started) return;
+    started = true;
+    if(!hasGsap){ skeleton.remove(); return; }
+
+    gsap.registerPlugin(ScrollTrigger);
+    var mm = gsap.matchMedia();
+
+    mm.add('(prefers-reduced-motion: no-preference)', function(){
+      // Subrayado amarillo: se dibuja como trazo
+      var path = gsap.utils.toArray('.hero h1 .ul');
+      path.forEach(function(p){ var l = p.getTotalLength(); gsap.set(p, { strokeDasharray: l, strokeDashoffset: l }); });
+
+      var tl = gsap.timeline({ defaults: { ease: 'power3.out', duration: 0.7 } });
+      tl.to(skeleton, { autoAlpha: 0, duration: 0.3, ease: 'power1.out' })
+        .from('.h-in', { y: 28, autoAlpha: 0, stagger: 0.09 }, '-=0.05')
+        .to(path, { strokeDashoffset: 0, duration: 0.7, stagger: 0.25, ease: 'power2.inOut' }, '-=0.35')
+        .from('.b-in', { y: 30, scale: 0.97, autoAlpha: 0, stagger: 0.06, duration: 0.6, ease: 'back.out(1.4)' }, '-=0.6');
+
+      // Contenido: cada grupo entra al aparecer en pantalla
+      ['.s-in', '.p-in', '.k-in', '.li-in'].forEach(function(sel){
+        gsap.set(sel, { y: 30, autoAlpha: 0 });
+        ScrollTrigger.batch(sel, {
+          start: 'top 90%',
+          once: true,
+          onEnter: function(els){ gsap.to(els, { y: 0, autoAlpha: 1, stagger: 0.08, duration: 0.6, ease: 'power2.out', overwrite: true }); }
+        });
+      });
+
+      // Las tarjetas de estadística cuentan hasta su número
+      
+    });
+
+    mm.add('(prefers-reduced-motion: reduce)', function(){
+      gsap.to(skeleton, { autoAlpha: 0, duration: 0.2 });
+    });
+
+    setTimeout(function(){ if(skeleton.parentNode) skeleton.remove(); ScrollTrigger.refresh(); }, 800);
+  }
+
+  var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+  window.addEventListener('load', function(){ fontsReady.then(start); });
+  setTimeout(start, 3500);
+})();
+</script>
+</body>
+</html>
